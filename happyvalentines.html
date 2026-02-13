@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Valentine ❤️</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Segoe UI, sans-serif;
+    background:linear-gradient(135deg,#ff6f91,#ff8fab,#ffc2d1);
+    color:#b30059;
+    text-align:center;
+    overflow:hidden;
+}
+
+/* pages */
+.page{
+    position:absolute;
+    width:100%;
+    height:100vh;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+}
+
+.active{
+    display:flex;
+}
+
+/* heading */
+h1{
+    font-size:40px;
+    text-shadow:0 0 15px rgba(255,0,120,.4);
+}
+
+/* buttons */
+button{
+    padding:15px 35px;
+    font-size:20px;
+    border:none;
+    border-radius:40px;
+    background:#ff4d88;
+    color:white;
+    cursor:pointer;
+    margin:15px;
+}
+
+button:hover{
+    background:#ff1a66;
+    transform:scale(1.1);
+}
+
+/* gallery */
+.gallery{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.gallery img{
+    width:180px;
+    height:180px;
+    object-fit:cover;
+    margin:10px;
+    border-radius:20px;
+}
+
+/* typing */
+#typing{
+    font-size:22px;
+    max-width:600px;
+    padding:10px;
+}
+
+/* hearts */
+.heart{
+    position:absolute;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    from{transform:translateY(-10vh);}
+    to{transform:translateY(110vh);}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+<source src="C:\Users\WUM\OneDrive\Desktop\my folder\music\videoplayback.mp3" type="audio/mp3">
+</audio>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+<h1>💖 Open The Love Door 💖</h1>
+<button onclick="enterSite()">Enter</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+<h1>Do You Love Me? ❤️</h1>
+<button onclick="showLove()">Yes ❤️</button>
+<button id="noBtn">No...Don't break my heart 😢</button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+<h1>💝 Happy Valentine's Day 💝</h1>
+<p id="typing"></p>
+
+<div class="gallery">
+<img src="C:\Users\WUM\OneDrive\Desktop\my folder\WhatsApp Image 2026-02-13 at 7.36.00 PM (1).jpeg">
+<img src="C:\Users\WUM\OneDrive\Desktop\my folder\WhatsApp Image 2026-02-13 at 7.36.00 PM.jpeg">
+<img src="C:\Users\WUM\OneDrive\Desktop\my folder\WhatsApp Image 2026-02-13 at 7.35.59 PM (1).jpeg">
+<img src="C:\Users\WUM\OneDrive\Desktop\my folder\WhatsApp Image 2026-02-13 at 7.35.59 PM.jpeg">
+</div>
+</div>
+
+<script>
+
+/* change page */
+function nextPage(num){
+document.getElementById("page1").classList.remove("active");
+document.getElementById("page2").classList.remove("active");
+document.getElementById("page3").classList.remove("active");
+
+document.getElementById("page"+num).classList.add("active");
+}
+
+/* enter */
+function enterSite(){
+nextPage(2);
+document.getElementById("music").play();
+}
+
+/* yes click */
+function showLove(){
+nextPage(3);
+startTyping();
+createHearts();
+}
+
+/* moving NO button */
+var noBtn=document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover",function(){
+noBtn.style.position="absolute";
+noBtn.style.left=Math.random()*80+"%";
+noBtn.style.top=Math.random()*80+"%";
+});
+
+/* typing text */
+var message="You are the most beautiful part of my life piyaryy washuuu❤️ Every moment with you feels magical. I love you forever pagal 💕";
+var i=0;
+
+function startTyping(){
+var typing=document.getElementById("typing");
+
+var interval=setInterval(function(){
+typing.innerHTML+=message.charAt(i);
+i++;
+if(i>=message.length){clearInterval(interval);}
+},50);
+}
+
+/* falling hearts */
+function createHearts(){
+setInterval(function(){
+var heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="💖";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(20+Math.random()*30)+"px";
+heart.style.animationDuration=(3+Math.random()*4)+"s";
+document.body.appendChild(heart);
+
+setTimeout(function(){
+heart.remove();
+},7000);
+
+},300);
+}
+
+</script>
+
+</body>
+</html>
+
